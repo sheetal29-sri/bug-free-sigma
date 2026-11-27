@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Doctor Helper</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🩺 AI Doctor Helper</div>
+  <div class="status">● Health information assistant</div>
+</header>
+
+<main class="container">
+<section class="hero">
+  <div>
+    <p class="eyebrow">SMART HEALTH INFORMATION</p>
+    <h1>Understand your symptoms.<br><span>Know your next step.</span></h1>
+    <p class="sub">Describe what you are experiencing and receive general health information,
+      follow-up questions and safety guidance.</p>
+  </div>
+  <div class="notice">⚠️ Not a replacement for a qualified doctor or emergency service.</div>
+</section>
+
+<section class="card">
+  <h2>Tell us what you're experiencing</h2>
+
+  <div class="grid">
+    <label>Age
+      <input id="age" type="number" min="1" max="120" placeholder="e.g. 20">
+    </label>
+    <label>How long?
+      <input id="duration" type="text" placeholder="e.g. 2 days">
+    </label>
+  </div>
+
+  <label class="symptom-label">Symptoms</label>
+  <textarea id="symptoms" rows="6"
+    placeholder="Example: I have had a sore throat and mild fever for two days..."></textarea>
+
+  <div class="examples">
+    <button onclick="fillExample('I have a mild fever and sore throat for two days.')">Fever + sore throat</button>
+    <button onclick="fillExample('I have a headache since this morning.')">Headache</button>
+    <button onclick="fillExample('I have a cough and runny nose for three days.')">Cough + cold</button>
+  </div>
+
+  <button id="analyzeBtn" class="primary" onclick="analyzeSymptoms()">Analyze symptoms</button>
+</section>
+
+<section id="result" class="results hidden">
+  <div id="emergencyBox" class="emergency hidden"></div>
+
+  <div class="result-grid">
+    <article class="result-card">
+      <h3>🧠 Summary</h3>
+      <p id="summary"></p>
+    </article>
+
+    <article class="result-card">
+      <h3>🔎 Possible explanations</h3>
+      <div id="causes"></div>
+    </article>
+
+    <article class="result-card">
+      <h3>💡 General guidance</h3>
+      <div id="guidance"></div>
+    </article>
+
+    <article class="result-card">
+      <h3>❓ Questions to consider</h3>
+      <div id="questions"></div>
+    </article>
+  </div>
+
+  <div class="care">
+    <strong>When to seek care:</strong>
+    <p id="care"></p>
+  </div>
+
+  <div id="aiBox" class="ai-box hidden">
+    <h3>🤖 AI information</h3>
+    <p id="aiResponse"></p>
+  </div>
+</section>
+</main>
+
+<footer>Educational software project. Always consult a qualified healthcare professional for medical decisions.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
